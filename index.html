@@ -178,55 +178,52 @@
       }
       /* 1 — the photo arrives first, covering the whole opening page */
       .splash-photo {
-        z-index: 2; transform: scale(1.03) translateY(-2.5%);
+        z-index: 2; transform: scale(1.03) translateY(1%);
         animation: splash-photo-in 1.25s cubic-bezier(.22,.8,.32,1) both;
         transition: opacity .8s ease .08s, transform 1s cubic-bezier(.76,0,.24,1) .05s;
       }
       @keyframes splash-photo-in {
         from { opacity: 0; transform: scale(1.15) translateY(-1%); }
-        to   { opacity: 1; transform: scale(1.03) translateY(-2.5%); }
+        to   { opacity: 1; transform: scale(1.03) translateY(1%); }
       }
       .splash-photo img { position: absolute; display: block; }
       .splash-photo-main {
         inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: 50% 60%;
+        object-fit: cover; object-position: 50% 50%;
       }
       /* wide screens: the photo still covers the whole page; frame the
-         crop on his head and torso against the jeep */
+         crop higher in the picture so his face sits in the lower-middle,
+         clear of the name block at the top */
       @media (min-aspect-ratio: 5/4) {
-        .splash-photo-main { object-position: 50% 68%; }
-        .splash-tint {
-          /* neutral dark shading behind the name only — no colour on the photo */
-          background:
-            linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.26) 46%, transparent 68%),
-            linear-gradient(180deg, rgba(0,0,0,.10), transparent 30%, transparent 62%, rgba(0,0,0,.42));
-        }
+        .splash-photo-main { object-position: 50% 44%; }
       }
       /* The reddish colour lives in the background layer behind the photo
          (.splash-base), the name glow and the enter pill — never as a tint
          over the photo. This overlay is only a subtle neutral dark gradient
-         at the foot so the name stays readable; the photo itself shows in
-         its natural colours. */
+         at the top so the name stays readable over the bright building;
+         the photo itself shows in its natural colours. */
       .splash-tint {
         z-index: 3;
         background:
-          linear-gradient(180deg, rgba(0,0,0,.10), transparent 26%, transparent 50%, rgba(0,0,0,.52) 74%, rgba(0,0,0,.90));
+          linear-gradient(180deg, rgba(0,0,0,.80), rgba(0,0,0,.54) 27%, rgba(0,0,0,.20) 45%, transparent 60%, rgba(0,0,0,.24));
         animation: splash-tint-in .9s ease .2s both;
         transition: opacity .6s ease;
       }
       @keyframes splash-tint-in { from { opacity: 0; } to { opacity: 1; } }
       /* entry: photo pushes in and dissolves, tint and text melt away */
-      html.entered .splash-photo { animation: none; opacity: 0; transform: scale(1.12) translateY(-2.5%); }
+      html.entered .splash-photo { animation: none; opacity: 0; transform: scale(1.12) translateY(1%); }
       html.entered .splash-tint { animation: none; opacity: 0; }
       html.entered .splash-base { opacity: 0; transform: scale(1.06); }
+      /* the whole text block — name, rule, role, enter prompt — sits at
+         the top of the photo, clear of his face in the lower-middle */
       .splash-enter {
         position: absolute; inset: 0; z-index: 4;
         width: 100%; height: 100dvh; margin: 0;
         padding: clamp(22px, 4.5vw, 48px);
-        padding-bottom: max(clamp(28px, 5vh, 52px), env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        padding-top: max(clamp(30px, 5.5vh, 56px), env(safe-area-inset-top, 0px));
         background: transparent; border: 0; cursor: pointer;
         color: #fff; font: inherit; text-align: left;
-        display: flex; align-items: flex-end; justify-content: flex-start;
+        display: flex; align-items: flex-start; justify-content: flex-start;
         -webkit-tap-highlight-color: transparent;
       }
       .splash-enter:focus-visible { outline: 2px solid #fca5a5; outline-offset: -8px; border-radius: 0; }
@@ -236,7 +233,7 @@
         transition: opacity .45s ease, transform .65s cubic-bezier(.22,.8,.32,1), filter .45s ease;
       }
       html.entered .splash-content {
-        opacity: 0; transform: translateY(20px) scale(.98); filter: blur(7px);
+        opacity: 0; transform: translateY(-20px) scale(.98); filter: blur(7px);
       }
       /* 2 — then the name, letter by letter, with a warm red glow */
       .splash-name {
@@ -317,23 +314,30 @@
         animation: splash-hint-in .6s ease 1.88s both;
       }
       @keyframes splash-hint-in { from { opacity: 0; } to { opacity: 1; } }
-      /* portrait screens: lift the cover so his face clears the name */
+      /* portrait screens: settle the cover slightly low so his face stays
+         in the lower-middle, well clear of the name block at the top */
       @media (max-aspect-ratio: 5/4) {
         .splash-photo {
-          transform: scale(1.15) translateY(-7.5%);
+          transform: scale(1.04) translateY(1.5%);
           animation-name: splash-photo-in-portrait;
         }
         @keyframes splash-photo-in-portrait {
-          from { opacity: 0; transform: scale(1.27) translateY(-4%); }
-          to   { opacity: 1; transform: scale(1.15) translateY(-7.5%); }
+          from { opacity: 0; transform: scale(1.16) translateY(-1%); }
+          to   { opacity: 1; transform: scale(1.04) translateY(1.5%); }
         }
-        html.entered .splash-photo { transform: scale(1.24) translateY(-7.5%); }
+        html.entered .splash-photo { transform: scale(1.13) translateY(1.5%); }
       }
-      /* wide screens: name block centred on the left, face clear of it */
+      /* wide screens: name block at the top-left, face clear of it, with
+         neutral dark shading behind the text only — no colour on the photo */
       @media (min-aspect-ratio: 5/4) {
-        .splash-enter { align-items: center; }
+        .splash-enter { align-items: flex-start; }
         .splash-content { max-width: min(640px, 60vw); }
         .splash-name { font-size: clamp(54px, 6.4vw, 94px); }
+        .splash-tint {
+          background:
+            linear-gradient(90deg, rgba(0,0,0,.48), rgba(0,0,0,.18) 48%, transparent 70%),
+            linear-gradient(180deg, rgba(0,0,0,.74), rgba(0,0,0,.44) 34%, rgba(0,0,0,.14) 52%, transparent 64%, rgba(0,0,0,.22));
+        }
       }
       /* short landscape screens: keep the whole block inside the frame */
       @media (max-height: 500px) {
